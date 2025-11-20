@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Alumnos - Examen Práctico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="header">
+            <h1>📚 Sistema de Gestión de Alumnos</h1>
+            <p class="subtitle">Programación en Entorno Cliente - Examen Práctico</p>
+        </header>
+
+        <!-- Sección Superior: Formulario de Registro -->
+        <section class="registro-section">
+            <h2>➕ Registrar Nuevo Alumno</h2>
+            <form id="formRegistro" class="form-registro">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellidos">Apellidos *</label>
+                        <input type="text" id="apellidos" name="apellidos" placeholder="Ej: García López" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="Ej: juan.garcia@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 612345678" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fechaNacimiento">Fecha de Nacimiento *</label>
+                        <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dni">DNI/NIE *</label>
+                        <input type="text" id="dni" name="dni" placeholder="Ej: 12345678A" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Registrar Alumno</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar Formulario</button>
+                </div>
+
+                <div id="mensajeRegistro" class="mensaje"></div>
+            </form>
+        </section>
+
+        <!-- Sección Central: Tabla de Alumnos -->
+        <section class="tabla-section">
+            <h2>👥 Lista de Alumnos Registrados</h2>
+            <div class="tabla-container">
+                <table id="tablaAlumnos" class="tabla-alumnos">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre Completo</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>DNI/NIE</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAlumnosBody">
+                        <!-- Los alumnos se renderizarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección Lateral/Modal: Detalles del Alumno -->
+        <div id="modalDetalles" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>📋 Detalles del Alumno</h2>
+                    <button id="btnCerrarModal" class="btn-close">&times;</button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Datos del Alumno -->
+                    <div class="alumno-info">
+                        <h3>Información Personal</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">ID:</span>
+                                <span id="detalleId" class="info-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Nombre:</span>
+                                <span id="detalleNombre" class="info-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Apellidos:</span>
+                                <span id="detalleApellidos" class="info-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span id="detalleEmail" class="info-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Teléfono:</span>
+                                <span id="detalleTelefono" class="info-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Fecha Nacimiento:</span>
+                                <span id="detalleFechaNacimiento" class="info-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">DNI/NIE:</span>
+                                <span id="detalleDni" class="info-value"></span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Nota Media:</span>
+                                <span id="detalleNotaMedia" class="info-value nota-media"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Evaluaciones -->
+                    <div class="evaluaciones-section">
+                        <h3>📝 Evaluaciones</h3>
+                        <div id="listaEvaluaciones" class="lista-evaluaciones">
+                            <!-- Las evaluaciones se renderizarán aquí dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Formulario para Añadir/Editar Evaluación -->
+                    <div class="form-evaluacion-section">
+                        <h3 id="tituloFormEvaluacion">➕ Añadir Nueva Evaluación</h3>
+                        <form id="formEvaluacion" class="form-evaluacion">
+                            <input type="hidden" id="indexEvaluacionEditar" value="">
+
+                            <div class="form-group">
+                                <label for="nombrePrueba">Nombre de la Prueba *</label>
+                                <input type="text" id="nombrePrueba" name="nombrePrueba" 
+                                       placeholder="Ej: Examen Tema 1" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="notaPrueba">Nota (0-10) *</label>
+                                    <input type="number" id="notaPrueba" name="notaPrueba" 
+                                           min="0" max="10" step="0.1" placeholder="Ej: 7.5" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="comentarioPrueba">Comentarios del Profesor (máx. 200 caracteres)</label>
+                                <textarea id="comentarioPrueba" name="comentarioPrueba" 
+                                          maxlength="200" rows="3" 
+                                          placeholder="Comentarios opcionales sobre la evaluación..."></textarea>
+                                <span id="contadorCaracteres" class="contador-caracteres">0/200</span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="btnGuardarPrueba">
+                                    Guardar Evaluación
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="btnCancelarEdicion">
+                                    Cancelar
+                                </button>
+                            </div>
+
+                            <div id="mensajeEvaluacion" class="mensaje"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="script.js"></script>
+
+</body>
+</html>
